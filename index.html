@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hayat Home</title>
+<meta name="claude:search" content="Website for Hayat Home, a carpet and home goods shop in Scarborough. Visitors watch a moving 3D majles room, turn 3D carpets, seating and curtains, plan their own majles by room size and colour, browse shop photos, then find the phone number and address. Navy, gold and white. Also: shop landing page, carpet store site, 3D room planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* Brochure palette: navy, gold, paper white. Headings use a serif close to the shop's logo. */
+:root{color-scheme:light;--navy:#14233d;--deep:#0d182b;--gold:#c39a3c;--paper:#f3f1ee;--ink:#14233d;--soft:#46526a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "PT Sans",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.1;text-wrap:balance}h3{font-size:23px;line-height:1.3}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12;text-wrap:balance}
+.hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 48px;align-items:end}.hd p{color:var(--soft);font-size:18px;max-width:34em}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:700 17px "PT Sans",Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#24395f}.btn.g{background:var(--gold);color:var(--deep)}.btn.g:hover{background:#d5ae53}
+.btn.o{background:#14233d99;box-shadow:inset 0 0 0 2px #ffffffb0}.btn.o:hover{background:#24395f}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+canvas{display:block;width:100%;background:var(--navy) center/cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #14233d1f}
+header .in{display:flex;align-items:center;gap:26px;height:72px}header img{height:48px;width:auto}
+nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;padding-block:10px;font-weight:700}nav a:hover{box-shadow:0 2px var(--gold)}
+header .btn{min-height:44px;padding:6px 18px}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto}}
+</style>
+<header><div class="in">
+  <a href="#top"><img src="img/logo.png" alt="Hayat Home" width="135" height="57"></a>
+  <nav><a href="#products">Products</a><a href="#plan">Plan your majles</a><a href="#shop">Our shop</a><a href="#about">About us</a></nav>
+  <a class="btn" href="tel:+14164799444">416-479-9444</a>
+</div></header>
+
+<style>
+#top{position:relative;background:var(--navy);color:#fff;overflow:clip}
+#room{position:absolute;inset:0;height:100%;background-image:url(img/majles-hero.jpg);touch-action:pan-y;cursor:grab}
+#top .in{position:relative;min-height:clamp(560px,calc(100vh - 72px),820px);display:grid;align-items:center;pointer-events:none}
+.say{max-width:430px;padding-block:50px}.say a,#still{pointer-events:auto}
+.say b{color:#e3c274;font-size:19px}.say h1{margin:8px 0 16px}.say p{color:#e4e9f2;margin-bottom:26px}
+#top::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#14233d 0,#14233df5 24%,#14233dc9 36%,#14233d5e 47%,#14233d00 60%)}
+#top .in{z-index:2}
+#still{position:absolute;right:18px;bottom:18px;z-index:3;min-height:44px;font-size:15px;padding:6px 18px}
+@media(max-width:760px){#room{position:static;height:min(56vh,430px)}#top::before{display:none}#top .in{min-height:0}.say{padding-block:20px 44px;max-width:none}#still{bottom:auto;top:12px;right:12px}}
+</style>
+<section id="top">
+  <canvas id="room" role="img" aria-label="Moving 3D drawing of a majles room: patterned floor seating, a carpet unrolling, and gold curtains"></canvas>
+  <div class="in"><div class="say">
+    <b>Carpets and home goods</b>
+    <h1>Bring beauty and comfort to your home</h1>
+    <p>Afghan and Turkish carpets, quality majles seating and stylish curtains for every taste.</p>
+    <div class="go"><a class="btn g" href="#plan">Plan your majles</a><a class="btn o" href="#products">See products</a></div>
+  </div></div>
+  <button class="btn o" id="still" type="button">Pause motion</button>
+</section>
+
+<style>
+#products{padding-block:clamp(56px,8vw,112px)}
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;margin-top:28px}
+.wall canvas{height:clamp(280px,40vw,520px);border-radius:6px;touch-action:pan-y;cursor:grab}
+.wall h3{margin-top:14px}.wall p{color:var(--soft)}
+@media(max-width:640px){.wall{grid-template-columns:minmax(0,1fr)}.wall canvas{height:280px}}
+</style>
+<section id="products"><div class="in">
+  <div class="hd"><h2>Carpets, majles and curtains</h2><p>Drag any piece to look at it from another side.</p></div>
+  <div class="wall">
+    <div><canvas id="p0" style="background-image:url(img/maroon.jpg)" role="img" aria-label="3D carpet floating and turning"></canvas><h3>Afghan handmade carpets</h3><p>High quality, made to last for years.</p></div>
+    <div><canvas id="p1" style="background-image:url(img/rolls.jpg)" role="img" aria-label="3D rolled carpets turning"></canvas><h3>Turkish rugs and carpets</h3><p>Classic and modern designs.</p></div>
+    <div><canvas id="p2" style="background-image:url(img/majles-room.jpg)" role="img" aria-label="3D corner majles seat turning"></canvas><h3>Afghan and Arab majles</h3><p>Comfortable floor seating with matching cushions.</p></div>
+    <div><canvas id="p3" role="img" aria-label="3D curtains opening and closing"></canvas><h3>Curtains</h3><p>Stylish and modern, tailored to your home.</p></div>
+  </div>
+</div></section>
+
+<style>
+#plan{background:var(--paper);padding-block:clamp(56px,8vw,112px)}
+.pl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:30px;margin-top:26px}
+#planner{height:100%;min-height:500px;border-radius:6px;touch-action:pan-y;cursor:grab}
+fieldset{border:0;margin:0 0 20px;padding:0}legend,.sl{font-weight:700;padding:0;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{position:relative;cursor:pointer}
+.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 15px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #14233d40}
+.op i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #14233d55}
+.op input:checked+span{background:var(--navy);color:#fff}.op input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sl{display:flex;justify-content:space-between}input[type=range]{width:100%;height:44px;margin:0 0 6px;accent-color:var(--gold)}
+#sum{border-top:2px solid var(--gold);padding-top:14px;margin-bottom:16px}#sum strong{display:block;font-size:34px;line-height:1.2}
+.nt{font-size:15px;color:var(--soft);margin-top:12px}
+@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}#planner{height:350px;min-height:0}}
+</style>
+<section id="plan"><div class="in">
+  <div class="hd"><h2>Plan your majles</h2><p>Set your room size, choose a seating shape and colours, and see it straight away.</p></div>
+  <div class="pl">
+    <canvas id="planner" style="background-image:url(img/majles-room.jpg)" role="img" aria-label="3D view of the majles you are planning"></canvas>
+    <form id="f">
+      <fieldset><legend>Seating shape</legend><div class="op" id="o-shape"></div></fieldset>
+      <label class="sl" for="wid"><span>Room width</span><span id="wv"></span></label><input type="range" id="wid" min="9" max="20" value="13">
+      <label class="sl" for="len"><span>Room length</span><span id="lv"></span></label><input type="range" id="len" min="9" max="20" value="13">
+      <fieldset><legend>Carpet and seating</legend><div class="op" id="o-rug"></div></fieldset>
+      <fieldset><legend>Curtains</legend><div class="op" id="o-cur"></div></fieldset>
+      <div id="sum" aria-live="polite"></div>
+      <div class="go"><a class="btn" href="tel:+14164799444">Call with this plan</a><button class="btn g" type="button" id="copy">Copy plan</button></div>
+      <p class="nt">Colours and patterns here are drawings. Ask the shop which designs and sizes are in stock.</p>
+    </form>
+  </div>
+</div></section>
+
+<style>
+#shop .hd p{color:#c9d2e2}#shop{background:var(--deep);color:#fff;padding-block:clamp(56px,8vw,112px);overflow:clip}
+#stage{--w:min(68vw,400px);height:calc(var(--w)*.72 + 60px);margin-top:26px;perspective:1300px;touch-action:pan-y;cursor:grab;display:grid;place-items:center;user-select:none}
+#ring{width:var(--w);height:calc(var(--w)*.72);position:relative;transform-style:preserve-3d}
+#ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;border:5px solid #fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none;transform:rotateY(calc(var(--i)*60deg)) translateZ(calc(var(--w)*.93))}
+.ar{justify-content:center;margin-top:12px}
+</style>
+<section id="shop"><div class="in">
+  <div class="hd"><h2>Inside our shop</h2><p>Photos of our carpets, majles sets and textiles.</p></div>
+  <div id="stage"><div id="ring">
+    <img style="--i:0" src="img/majles-hero.jpg" alt="Patterned majles seating around a blue medallion carpet">
+    <img style="--i:1" src="img/rolls.jpg" alt="Tall rolls of carpet along the shop wall">
+    <img style="--i:2" src="img/majles-room.jpg" alt="Cream and black majles set with cushions">
+    <img style="--i:3" src="img/hanging.jpg" alt="Navy patterned rug on display">
+    <img style="--i:4" src="img/maroon.jpg" alt="Maroon seating and carpet with white patterns">
+    <img style="--i:5" src="img/textiles.jpg" alt="Patterned textiles stacked on shelves">
+  </div></div>
+  <div class="go ar"><button class="btn o" type="button" id="prev">Previous</button><button class="btn o" type="button" id="next">Next</button></div>
+</div></section>
+
+<style>
+#about{padding-block:clamp(56px,8vw,112px)}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 60px;margin-top:24px}
+.ab p{font-size:20px}.ab ul{list-style:none;padding:0}
+.ab li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #14233d26;font-weight:700}.ab li svg{flex:none;width:24px}
+#visit{background:var(--navy);color:#fff;padding-block:clamp(44px,6vw,70px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:34px 48px;margin-top:26px}
+.two h3{color:#cbd4e4;font-size:18px;font-weight:400}.two strong{font-family:Besley,Georgia,serif;font-weight:600;display:block;font-size:clamp(27px,4vw,40px);line-height:1.25;margin:2px 0 18px}
+footer{background:var(--deep);color:#dfe4ee;padding-block:24px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+</style>
+<section id="about"><div class="in">
+  <h2>About us</h2>
+  <div class="ab">
+    <p>At Hayat Home, we proudly offer a diverse collection of handmade and machine-made carpets, comfortable and high-quality mattresses, and modern and classic curtains. Our goal is to create a warm and pleasant atmosphere in your home with the best quality at the most affordable prices.</p>
+    <ul id="feat"><li>High quality and long-lasting durability</li><li>Suitable for healthy sleep</li><li>Diverse, stylish and modern curtains</li><li>Up-to-date designs</li><li>Custom tailoring for your home space</li></ul>
+  </div>
+</div></section>
+<section id="visit"><div class="in">
+  <h2>Visit or call us</h2>
+  <div class="two">
+    <div><h3>Phone</h3><strong>416-479-9444</strong><a class="btn g" href="tel:+14164799444">Call the shop</a></div>
+    <div><h3>Address</h3><strong>1260 Kennedy Road, Scarborough</strong><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=1260+Kennedy+Road+Scarborough+Ontario">Open in Google Maps</a></div>
+  </div>
+</div></section>
+<footer><div class="in"><span>Hayat Home, carpets and home goods</span><span>We are on Facebook, Instagram and TikTok</span></div></footer>
+
+<script src="page.js"></script>
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
